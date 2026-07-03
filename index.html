@@ -3,10 +3,52 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>VibeSchool — A living knowledge ecosystem for CBC schools</title>
+<title>VibeSchool — Teacher OS for CBC Schools | Plan, Teach, Assess, Improve</title>
+<meta name="description" content="VibeSchool is the Teacher OS built for Kenyan CBC schools — one flow for teachers, admins and parents. Offline-first, strand-mapped mastery tracking, and an AI assistant that learns your class. Free to start.">
+<meta name="keywords" content="VibeSchool, CBC school software Kenya, teacher app Kenya, CBC lesson planning, school management system Kenya, teacher OS, offline school app, CBC mastery tracking">
+<meta name="author" content="VibeSchool">
+<link rel="canonical" href="https://vibeschool.co.ke/">
+
+<!-- Open Graph -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="VibeSchool">
+<meta property="og:title" content="VibeSchool — Teacher OS for CBC Schools">
+<meta property="og:description" content="One flow for teachers, admins and parents. Offline-first, CBC strand-mapped mastery, and an AI assistant that learns your class.">
+<meta property="og:url" content="https://vibeschool.co.ke/">
+<meta property="og:locale" content="en_KE">
+
+<!-- Twitter -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="VibeSchool — Teacher OS for CBC Schools">
+<meta name="twitter:description" content="Plan → Teach → Assess → Improve, in one living flow. Built offline-first for real Kenyan classrooms.">
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "VibeSchool",
+  "applicationCategory": "EducationalApplication",
+  "operatingSystem": "Android, Web",
+  "description": "VibeSchool is a Teacher OS for CBC schools in Kenya — combining lesson planning, CBC strand-mapped mastery tracking, offline-first attendance and homework, and an AI teaching assistant, for teachers, admins and parents.",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "KES"
+  },
+  "audience": {
+    "@type": "EducationalAudience",
+    "educationalRole": ["teacher", "administrator", "parent"]
+  },
+  "areaServed": {
+    "@type": "Country",
+    "name": "Kenya"
+  }
+}
+</script>
 <style>
   :root{
     --black:#000000;
@@ -233,6 +275,116 @@
     margin-bottom:16px;
   }
   .section-desc{color:var(--text-mid);font-size:16px;max-width:520px;}
+
+  /* ---------- tour: annotated teacher os ---------- */
+  .tour{padding-top:20px;}
+  .tour-head{text-align:center;max-width:640px;margin:0 auto 20px;}
+  .tour-head .kicker{justify-content:center;display:block;text-align:center;}
+  .tour-head h2{font-size:clamp(26px,3.6vw,38px);}
+  .tour-flow{
+    display:flex;justify-content:center;gap:10px;align-items:center;
+    font-family:var(--font-mono);font-size:13px;color:var(--text-dim);margin-bottom:64px;
+    flex-wrap:wrap;
+  }
+  .tour-flow b{color:var(--emerald);font-weight:600;}
+  .tour-flow .sep{color:var(--text-dim);}
+
+  .tour-stage{
+    display:grid;grid-template-columns:1fr 320px 1fr;gap:0;align-items:start;
+    position:relative;
+  }
+  @media (max-width:1040px){
+    .tour-stage{grid-template-columns:1fr;}
+    .tour-col{display:none !important;}
+    .tour-phone-col{order:1;}
+    .tour-mobile-callouts{display:grid !important;}
+  }
+
+  .tour-col{display:flex;flex-direction:column;gap:0;padding-top:40px;}
+  .tour-col.left{align-items:flex-end;}
+  .tour-col.right{align-items:flex-start;}
+
+  .callout{
+    max-width:250px;position:relative;padding:18px 0;
+  }
+  .tour-col.left .callout{text-align:right;padding-right:34px;}
+  .tour-col.right .callout{text-align:left;padding-left:34px;}
+
+  .callout .c-line{
+    position:absolute;top:29px;width:26px;height:1px;
+    background:repeating-linear-gradient(90deg,var(--emerald) 0 4px,transparent 4px 8px);
+  }
+  .tour-col.left .callout .c-line{right:0;}
+  .tour-col.right .callout .c-line{left:0;}
+  .callout .c-dot{
+    position:absolute;top:24px;width:6px;height:6px;border-radius:50%;background:var(--emerald);
+    box-shadow:0 0 0 3px rgba(16,185,129,0.2);
+  }
+  .tour-col.left .callout .c-dot{right:-3px;}
+  .tour-col.right .callout .c-dot{left:-3px;}
+
+  .callout .c-icon{
+    font-size:12px;font-family:var(--font-mono);color:var(--emerald);
+    display:inline-block;margin-bottom:6px;
+  }
+  .callout h4{font-family:var(--font-display);font-size:15.5px;font-weight:700;margin-bottom:6px;}
+  .callout p{font-size:12.5px;color:var(--text-dim);line-height:1.5;}
+
+  .tour-phone-col{display:flex;justify-content:center;}
+  .phone.tour-phone{width:320px;}
+  .phone.tour-phone .phone-screen{min-height:640px;padding:20px 17px 16px;}
+  .tour-badge-row{display:flex;gap:6px;margin-top:2px;}
+  .tour-badge{
+    font-family:var(--font-mono);font-size:9.5px;color:var(--text-dim);
+    background:var(--surface-3);padding:3px 7px;border-radius:5px;
+  }
+  .glance-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:12px;}
+  .glance-stat{
+    background:var(--surface-3);border-radius:9px;padding:8px 5px;text-align:center;
+  }
+  .glance-stat b{display:block;font-family:var(--font-display);font-size:14px;}
+  .glance-stat span{font-family:var(--font-mono);font-size:8px;color:var(--text-dim);text-transform:uppercase;}
+
+  .flow-icons{display:flex;justify-content:space-between;margin:12px 0 6px;position:relative;}
+  .flow-icons::before{
+    content:'';position:absolute;top:17px;left:6%;right:6%;height:1px;background:var(--line);z-index:0;
+  }
+  .flow-icon-item{
+    display:flex;flex-direction:column;align-items:center;gap:5px;z-index:1;font-family:var(--font-mono);font-size:7.5px;color:var(--text-dim);
+  }
+  .flow-icon-item .ic{
+    width:34px;height:34px;border-radius:10px;background:var(--surface-3);border:1px solid var(--line);
+    display:flex;align-items:center;justify-content:center;font-size:14px;
+  }
+  .flow-icon-item.here .ic{background:var(--emerald);color:#04140e;border-color:var(--emerald);}
+  .flow-icon-item.here{color:var(--emerald);}
+
+  .qa-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:12px;}
+  .qa-item{
+    background:var(--surface-2);border:1px solid var(--line);border-radius:11px;
+    padding:9px 4px;text-align:center;font-family:var(--font-mono);font-size:7.5px;color:var(--text-mid);
+  }
+  .qa-item .ic{font-size:15px;display:block;margin-bottom:4px;}
+
+  .ai-mini{
+    background:linear-gradient(180deg,rgba(16,185,129,0.08),transparent);
+    border:1px solid rgba(16,185,129,0.22);border-radius:13px;padding:12px;margin-bottom:12px;
+  }
+  .ai-mini-top{display:flex;align-items:center;gap:8px;margin-bottom:8px;}
+  .ai-mini-orb{
+    width:24px;height:24px;border-radius:50%;background:radial-gradient(circle,#5eead4,#10b981);
+    box-shadow:0 0 12px rgba(16,185,129,0.6);
+  }
+  .ai-mini-title{font-weight:700;font-size:11.5px;}
+  .ai-mini-input{
+    background:var(--surface-3);border-radius:8px;padding:7px 10px;font-family:var(--font-mono);font-size:9px;color:var(--text-dim);
+  }
+
+  .tour-mobile-callouts{
+    display:none;grid-template-columns:1fr 1fr;gap:12px;margin-top:36px;
+  }
+  .tour-mobile-callouts .callout{max-width:none;padding:0;text-align:left !important;}
+  .tour-mobile-callouts .callout .c-line, .tour-mobile-callouts .callout .c-dot{display:none;}
 
   /* ---------- philosophy / rigid vs freedom ---------- */
   .compare{
@@ -497,6 +649,153 @@
           </div>
         </div>
       </div>
+    </div>
+  </section>
+
+  <!-- ============ TOUR: TEACHER OS ============ -->
+  <section class="tour" id="tour">
+    <div class="wrap">
+      <div class="tour-head">
+        <span class="kicker">Vibeschool teacher os</span>
+        <h2>Everything you need to teach. One beautiful flow.</h2>
+      </div>
+      <div class="tour-flow">
+        <b>Plan</b><span class="sep">→</span><b>Teach</b><span class="sep">→</span><b>Assess</b><span class="sep">→</span><b>Improve</b>
+      </div>
+
+      <div class="tour-stage">
+        <!-- LEFT CALLOUTS -->
+        <div class="tour-col left">
+          <div class="callout">
+            <span class="c-line"></span><span class="c-dot"></span>
+            <span class="c-icon">◆ TODAY</span>
+            <h4>Smart Today card</h4>
+            <p>Your next lesson and the numbers that matter, the moment you open the app.</p>
+          </div>
+          <div class="callout">
+            <span class="c-line"></span><span class="c-dot"></span>
+            <span class="c-icon">↻ FLOW</span>
+            <h4>The teaching flow</h4>
+            <p>Curriculum → Scheme → Lesson Plan → Teach → Notes → Assess, as one connected progression — not six separate screens.</p>
+          </div>
+          <div class="callout">
+            <span class="c-line"></span><span class="c-dot"></span>
+            <span class="c-icon">⚡ ACTIONS</span>
+            <h4>Quick actions</h4>
+            <p>The tasks you do every single day, one tap away — not buried three menus deep.</p>
+          </div>
+          <div class="callout">
+            <span class="c-line"></span><span class="c-dot"></span>
+            <span class="c-icon">✦ TWIN</span>
+            <h4>VibeTwin assistant</h4>
+            <p>Embedded help that understands your curriculum, your class, and your teaching style.</p>
+          </div>
+        </div>
+
+        <!-- PHONE -->
+        <div class="tour-phone-col">
+          <div class="phone tour-phone">
+            <div class="phone-notch"></div>
+            <div class="phone-screen">
+              <div class="ps-top">
+                <div>
+                  <div class="ps-greet">Good morning</div>
+                  <div class="ps-name">Njima 👋</div>
+                  <div class="tour-badge-row"><span class="tour-badge">Ready to change a life today?</span></div>
+                </div>
+                <div class="ps-avatar"></div>
+              </div>
+
+              <div class="ps-card">
+                <div class="label">Today at a glance</div>
+                <div class="title">Linear Equations</div>
+                <div class="sub">10:30 AM · 8A · Mathematics</div>
+                <span class="ps-btn">Continue lesson</span>
+                <div class="glance-stats">
+                  <div class="glance-stat"><b>3</b><span>Done</span></div>
+                  <div class="glance-stat"><b>2</b><span>Pending</span></div>
+                  <div class="glance-stat"><b>1</b><span>Review</span></div>
+                  <div class="glance-stat"><b>5</b><span>Upcoming</span></div>
+                </div>
+              </div>
+
+              <div class="ps-card">
+                <div class="label">Your teaching flow</div>
+                <div class="flow-icons">
+                  <div class="flow-icon-item"><div class="ic">▤</div>Plan</div>
+                  <div class="flow-icon-item"><div class="ic">▦</div>Scheme</div>
+                  <div class="flow-icon-item here"><div class="ic">✎</div>Teach</div>
+                  <div class="flow-icon-item"><div class="ic">▧</div>Notes</div>
+                  <div class="flow-icon-item"><div class="ic">✓</div>Assess</div>
+                </div>
+              </div>
+
+              <div class="qa-grid">
+                <div class="qa-item"><span class="ic">+</span>New Plan</div>
+                <div class="qa-item"><span class="ic">◉</span>Attendance</div>
+                <div class="qa-item"><span class="ic">▤</span>Homework</div>
+                <div class="qa-item"><span class="ic">✦</span>VibeTwin</div>
+              </div>
+
+              <div class="ai-mini">
+                <div class="ai-mini-top">
+                  <div class="ai-mini-orb"></div>
+                  <div class="ai-mini-title">VibeTwin</div>
+                </div>
+                <div class="ai-mini-input">What can I help with today?</div>
+              </div>
+
+              <div class="ps-tray">
+                <div class="ps-tray-item active"><div class="ps-tray-icon">◆</div>Today</div>
+                <div class="ps-tray-item"><div class="ps-tray-icon">✎</div>Teach</div>
+                <div class="ps-tray-item"><div class="ps-tray-icon">▤</div>Classes</div>
+                <div class="ps-tray-item"><div class="ps-tray-icon">✓</div>Assess</div>
+                <div class="ps-tray-item"><div class="ps-tray-icon">●</div>Me</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- RIGHT CALLOUTS -->
+        <div class="tour-col right">
+          <div class="callout">
+            <span class="c-line"></span><span class="c-dot"></span>
+            <span class="c-icon">♥ PERSONAL</span>
+            <h4>Greets you by name</h4>
+            <p>Teaching is personal. VibeSchool talks to you like a colleague, not a system.</p>
+          </div>
+          <div class="callout">
+            <span class="c-line"></span><span class="c-dot"></span>
+            <span class="c-icon">◎ PROGRESS</span>
+            <h4>Flow, not navigation</h4>
+            <p>Designed around your actual workflow as a teacher — never a random grid of menus.</p>
+          </div>
+          <div class="callout">
+            <span class="c-line"></span><span class="c-dot"></span>
+            <span class="c-icon">⌁ ONE-TAP</span>
+            <h4>One-tap actions</h4>
+            <p>Attendance, homework, assessments — the daily tasks, right at your thumb's reach.</p>
+          </div>
+          <div class="callout">
+            <span class="c-line"></span><span class="c-dot"></span>
+            <span class="c-icon">▲ INSIGHT</span>
+            <h4>Insight that matters</h4>
+            <p>Real numbers on lessons taught, homework given, class engagement — that actually help you improve.</p>
+          </div>
+        </div>
+
+        <!-- MOBILE FALLBACK -->
+        <div class="tour-mobile-callouts">
+          <div class="callout"><span class="c-icon">◆ TODAY</span><h4>Smart Today card</h4><p>Your next lesson at a glance.</p></div>
+          <div class="callout"><span class="c-icon">↻ FLOW</span><h4>Teaching flow</h4><p>One connected progression.</p></div>
+          <div class="callout"><span class="c-icon">⚡ ACTIONS</span><h4>Quick actions</h4><p>One tap away, always.</p></div>
+          <div class="callout"><span class="c-icon">✦ TWIN</span><h4>VibeTwin</h4><p>Help that knows your class.</p></div>
+          <div class="callout"><span class="c-icon">◎ FLOW</span><h4>Not navigation</h4><p>Built around your workflow.</p></div>
+          <div class="callout"><span class="c-icon">▲ INSIGHT</span><h4>Real insight</h4><p>Numbers that help you grow.</p></div>
+        </div>
+      </div>
+
+      <p style="text-align:center;font-family:var(--font-mono);font-size:12px;color:var(--text-dim);margin-top:56px;">Built for teachers. Designed for impact. Powered by AI.</p>
     </div>
   </section>
 
