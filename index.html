@@ -1,0 +1,759 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VibeSchool — A living knowledge ecosystem for CBC schools</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --black:#000000;
+    --surface:#09090b;
+    --surface-2:#111114;
+    --surface-3:#18181c;
+    --line:#232327;
+    --emerald:#10b981;
+    --emerald-dim:#065f46;
+    --emerald-glow:rgba(16,185,129,0.35);
+    --text:#f4f4f5;
+    --text-mid:#a1a1aa;
+    --text-dim:#5f5f66;
+    --amber:#f2b74a;
+    --font-display:'Bricolage Grotesque', sans-serif;
+    --font-body:'Plus Jakarta Sans', sans-serif;
+    --font-mono:'JetBrains Mono', monospace;
+  }
+
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--black);
+    color:var(--text);
+    font-family:var(--font-body);
+    line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+
+  a{color:inherit;text-decoration:none;}
+  ::selection{background:var(--emerald);color:#000;}
+
+  :focus-visible{
+    outline:2px solid var(--emerald);
+    outline-offset:3px;
+    border-radius:4px;
+  }
+
+  .wrap{max-width:1180px;margin:0 auto;padding:0 28px;}
+
+  /* ---------- background texture ---------- */
+  .grain{
+    position:fixed;inset:0;pointer-events:none;z-index:1;opacity:0.035;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  /* ---------- nav ---------- */
+  header{
+    position:sticky;top:0;z-index:50;
+    background:rgba(0,0,0,0.72);
+    backdrop-filter:blur(14px);
+    border-bottom:1px solid var(--line);
+  }
+  nav.wrap{
+    display:flex;align-items:center;justify-content:space-between;
+    height:72px;
+  }
+  .logo{
+    font-family:var(--font-display);
+    font-weight:700;font-size:20px;letter-spacing:-0.01em;
+    display:flex;align-items:center;gap:9px;
+  }
+  .logo .dot{
+    width:8px;height:8px;border-radius:50%;background:var(--emerald);
+    box-shadow:0 0 0 4px var(--emerald-glow);
+    animation:pulse-dot 2.4s ease-in-out infinite;
+  }
+  @keyframes pulse-dot{
+    0%,100%{opacity:1;box-shadow:0 0 0 4px var(--emerald-glow);}
+    50%{opacity:0.6;box-shadow:0 0 0 8px rgba(16,185,129,0.12);}
+  }
+  .nav-links{display:flex;gap:34px;font-size:14.5px;color:var(--text-mid);}
+  .nav-links a{transition:color .15s;}
+  .nav-links a:hover{color:var(--text);}
+  .nav-cta{
+    display:flex;align-items:center;gap:14px;
+  }
+  .btn{
+    font-family:var(--font-body);font-weight:600;font-size:14px;
+    padding:10px 18px;border-radius:9px;border:1px solid transparent;
+    cursor:pointer;transition:all .18s ease;display:inline-flex;align-items:center;gap:8px;
+  }
+  .btn-ghost{color:var(--text-mid);}
+  .btn-ghost:hover{color:var(--text);}
+  .btn-primary{
+    background:var(--emerald);color:#04140e;
+    box-shadow:0 0 0 0 var(--emerald-glow);
+  }
+  .btn-primary:hover{
+    box-shadow:0 4px 24px -2px var(--emerald-glow);
+    transform:translateY(-1px);
+  }
+  .btn-outline{
+    border-color:var(--line);color:var(--text);
+  }
+  .btn-outline:hover{border-color:var(--emerald);color:var(--emerald);}
+
+  @media (max-width:860px){ .nav-links{display:none;} }
+  @media (max-width:480px){ .btn-ghost{display:none;} .nav-cta .btn-primary{font-size:13px;padding:9px 14px;} }
+
+  /* ---------- hero ---------- */
+  .hero{
+    position:relative;
+    padding:96px 0 60px;
+    overflow:hidden;
+  }
+  .hero-grid{
+    display:grid;grid-template-columns:1.02fr 0.98fr;gap:56px;align-items:center;
+  }
+  @media (max-width:960px){ .hero-grid{grid-template-columns:1fr;} }
+
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:8px;
+    font-family:var(--font-mono);font-size:12px;letter-spacing:0.06em;
+    color:var(--emerald);text-transform:uppercase;
+    background:rgba(16,185,129,0.08);
+    border:1px solid rgba(16,185,129,0.22);
+    padding:6px 12px;border-radius:100px;margin-bottom:22px;
+  }
+  h1.hero-title{
+    font-family:var(--font-display);
+    font-weight:700;
+    font-size:clamp(38px,5.2vw,60px);
+    line-height:1.04;
+    letter-spacing:-0.02em;
+    margin-bottom:22px;
+  }
+  h1.hero-title em{
+    font-style:normal;
+    background:linear-gradient(100deg,#10b981,#5eead4 60%,#10b981);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .hero-sub{
+    font-size:17.5px;color:var(--text-mid);max-width:480px;margin-bottom:34px;
+  }
+  .hero-actions{display:flex;gap:14px;margin-bottom:44px;flex-wrap:wrap;}
+  .hero-meta{
+    display:flex;gap:28px;flex-wrap:wrap;
+    font-family:var(--font-mono);font-size:12.5px;color:var(--text-dim);
+  }
+  .hero-meta span{color:var(--text-mid);}
+
+  /* phone mock */
+  .phone-stage{
+    position:relative;display:flex;justify-content:center;
+  }
+  .phone{
+    width:300px;background:#000;border:1px solid #29292f;
+    border-radius:38px;padding:12px;
+    box-shadow:0 40px 90px -30px rgba(16,185,129,0.18),
+               0 0 0 1px rgba(255,255,255,0.02) inset,
+               0 60px 120px -40px rgba(0,0,0,0.9);
+    position:relative;z-index:2;
+  }
+  .phone-notch{
+    width:90px;height:22px;background:#000;border-radius:14px;
+    margin:0 auto 10px;position:relative;
+  }
+  .phone-screen{
+    background:var(--surface);border-radius:26px;overflow:hidden;
+    padding:18px 16px 14px;min-height:520px;
+  }
+  .ps-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;}
+  .ps-greet{font-size:13px;color:var(--text-dim);}
+  .ps-name{font-family:var(--font-display);font-weight:600;font-size:17px;}
+  .ps-avatar{width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,#10b981,#065f46);}
+
+  .ps-card{
+    background:var(--surface-2);border:1px solid var(--line);
+    border-radius:16px;padding:16px;margin-bottom:14px;
+  }
+  .ps-card .label{
+    font-family:var(--font-mono);font-size:10px;letter-spacing:0.05em;
+    text-transform:uppercase;color:var(--text-dim);margin-bottom:8px;
+  }
+  .ps-card .title{font-weight:700;font-size:15px;margin-bottom:2px;}
+  .ps-card .sub{font-size:12px;color:var(--text-mid);margin-bottom:12px;}
+  .ps-btn{
+    background:var(--emerald);color:#04140e;font-weight:700;font-size:12.5px;
+    padding:9px 14px;border-radius:8px;display:inline-block;
+  }
+
+  .waveform{width:100%;height:38px;margin:10px 0 4px;}
+  .waveform path{
+    fill:none;stroke:var(--emerald);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;
+    filter:drop-shadow(0 0 6px rgba(16,185,129,0.55));
+  }
+  .wf-anim{
+    stroke-dasharray:6 5;
+    animation:wf-move 1.1s linear infinite;
+  }
+  @keyframes wf-move{ to{ stroke-dashoffset:-22; } }
+
+  .ps-tray{display:flex;justify-content:space-between;gap:6px;}
+  .ps-tray-item{
+    flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;
+    font-family:var(--font-mono);font-size:9px;color:var(--text-dim);
+  }
+  .ps-tray-icon{
+    width:38px;height:38px;border-radius:11px;background:var(--surface-3);
+    display:flex;align-items:center;justify-content:center;font-size:15px;
+  }
+  .ps-tray-item.active .ps-tray-icon{background:var(--emerald);color:#04140e;}
+  .ps-tray-item.active{color:var(--emerald);}
+
+  .glow-orb{
+    position:absolute;width:520px;height:520px;border-radius:50%;
+    background:radial-gradient(circle,rgba(16,185,129,0.16),transparent 70%);
+    filter:blur(10px);z-index:1;pointer-events:none;
+  }
+  .glow-1{top:-160px;right:-160px;}
+
+  /* ---------- section shell ---------- */
+  section{padding:100px 0;position:relative;}
+  .section-head{max-width:640px;margin-bottom:56px;}
+  .kicker{
+    font-family:var(--font-mono);font-size:12px;letter-spacing:0.08em;
+    text-transform:uppercase;color:var(--emerald);margin-bottom:14px;display:block;
+  }
+  h2{
+    font-family:var(--font-display);font-weight:700;
+    font-size:clamp(28px,3.4vw,40px);letter-spacing:-0.015em;line-height:1.12;
+    margin-bottom:16px;
+  }
+  .section-desc{color:var(--text-mid);font-size:16px;max-width:520px;}
+
+  /* ---------- philosophy / rigid vs freedom ---------- */
+  .compare{
+    display:grid;grid-template-columns:1fr 1fr;gap:1px;
+    background:var(--line);border:1px solid var(--line);border-radius:20px;overflow:hidden;
+  }
+  @media (max-width:760px){ .compare{grid-template-columns:1fr;} }
+  .compare-col{background:var(--surface);padding:40px 36px;}
+  .compare-col.win{background:linear-gradient(180deg,rgba(16,185,129,0.06),transparent 60%),var(--surface);}
+  .compare-tag{
+    font-family:var(--font-mono);font-size:11px;letter-spacing:0.05em;text-transform:uppercase;
+    padding:5px 10px;border-radius:6px;display:inline-block;margin-bottom:20px;
+  }
+  .compare-col:not(.win) .compare-tag{background:rgba(255,255,255,0.06);color:var(--text-dim);}
+  .compare-col.win .compare-tag{background:rgba(16,185,129,0.15);color:var(--emerald);}
+  .compare-col h3{font-family:var(--font-display);font-size:22px;margin-bottom:18px;}
+  .compare-col ul{list-style:none;display:flex;flex-direction:column;gap:13px;}
+  .compare-col li{
+    display:flex;gap:10px;font-size:14.5px;color:var(--text-mid);align-items:flex-start;
+  }
+  .compare-col.win li{color:var(--text);}
+  .compare-col li .ico{flex:none;margin-top:3px;font-size:13px;}
+  .compare-col:not(.win) li .ico{color:var(--text-dim);}
+  .compare-col.win li .ico{color:var(--emerald);}
+
+  /* ---------- roles ---------- */
+  .roles-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;}
+  @media (max-width:860px){ .roles-grid{grid-template-columns:1fr;} }
+  .role-card{
+    background:var(--surface);border:1px solid var(--line);border-radius:18px;
+    padding:30px 26px;transition:border-color .2s, transform .2s;
+  }
+  .role-card:hover{border-color:rgba(16,185,129,0.4);transform:translateY(-3px);}
+  .role-icon{
+    width:42px;height:42px;border-radius:11px;
+    background:var(--surface-2);border:1px solid var(--line);
+    display:flex;align-items:center;justify-content:center;font-size:18px;margin-bottom:20px;
+  }
+  .role-card h3{font-family:var(--font-display);font-size:19px;margin-bottom:10px;}
+  .role-card p{color:var(--text-mid);font-size:14px;margin-bottom:18px;}
+  .role-list{list-style:none;display:flex;flex-direction:column;gap:9px;}
+  .role-list li{
+    font-size:13px;color:var(--text-mid);display:flex;gap:8px;align-items:flex-start;
+  }
+  .role-list li::before{
+    content:'';width:5px;height:5px;border-radius:50%;background:var(--emerald);
+    margin-top:6px;flex:none;
+  }
+
+  /* ---------- feature strip (pulse / twin / offline) ---------- */
+  .feature-row{
+    display:grid;grid-template-columns:0.9fr 1.1fr;gap:60px;align-items:center;
+    padding:70px 0;border-top:1px solid var(--line);
+  }
+  .feature-row:last-child{border-bottom:1px solid var(--line);}
+  .feature-row.reverse{grid-template-columns:1.1fr 0.9fr;}
+  .feature-row.reverse .feature-visual{order:2;}
+  @media (max-width:860px){
+    .feature-row, .feature-row.reverse{grid-template-columns:1fr;}
+    .feature-row.reverse .feature-visual{order:0;}
+  }
+  .feature-tag{
+    font-family:var(--font-mono);font-size:11px;color:var(--emerald);
+    text-transform:uppercase;letter-spacing:0.06em;margin-bottom:14px;display:block;
+  }
+  .feature-row h3{font-family:var(--font-display);font-size:26px;margin-bottom:14px;letter-spacing:-0.01em;}
+  .feature-row p{color:var(--text-mid);font-size:15px;max-width:440px;margin-bottom:20px;}
+  .feature-links{display:flex;gap:10px;flex-wrap:wrap;}
+  .chip{
+    font-family:var(--font-mono);font-size:12px;color:var(--text-mid);
+    border:1px solid var(--line);padding:6px 12px;border-radius:100px;
+  }
+
+  .visual-card{
+    background:var(--surface-2);border:1px solid var(--line);border-radius:18px;
+    padding:26px;
+  }
+  .mastery-ring{
+    width:150px;height:150px;margin:0 auto 18px;position:relative;
+  }
+  .mastery-ring svg{transform:rotate(-90deg);}
+  .mastery-ring .bg{stroke:var(--surface-3);}
+  .mastery-ring .fg{
+    stroke:var(--emerald);stroke-linecap:round;
+    stroke-dasharray:376.99;stroke-dashoffset:145;
+    filter:drop-shadow(0 0 8px rgba(16,185,129,0.5));
+  }
+  .mastery-num{
+    position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  }
+  .mastery-num b{font-family:var(--font-display);font-size:28px;}
+  .mastery-num span{font-family:var(--font-mono);font-size:10px;color:var(--text-dim);text-transform:uppercase;}
+
+  .strand-bars{display:flex;flex-direction:column;gap:10px;}
+  .strand-row{display:flex;align-items:center;gap:10px;}
+  .strand-row span{font-size:12px;color:var(--text-mid);width:110px;flex:none;}
+  .strand-track{flex:1;height:6px;background:var(--surface-3);border-radius:4px;overflow:hidden;}
+  .strand-fill{height:100%;background:var(--emerald);border-radius:4px;}
+
+  .chat-mock{display:flex;flex-direction:column;gap:10px;}
+  .chat-bubble{
+    background:var(--surface-3);border-radius:12px;padding:12px 14px;font-size:13px;color:var(--text-mid);
+    max-width:88%;
+  }
+  .chat-bubble.ai{
+    background:rgba(16,185,129,0.09);border:1px solid rgba(16,185,129,0.25);
+    color:var(--text);align-self:flex-start;
+  }
+  .chat-bubble.user{align-self:flex-end;background:var(--surface-3);}
+
+  .offline-diagram{display:flex;align-items:center;justify-content:space-between;gap:14px;}
+  .od-node{
+    flex:1;text-align:center;background:var(--surface-3);border-radius:12px;padding:16px 8px;
+    font-family:var(--font-mono);font-size:11px;color:var(--text-mid);
+  }
+  .od-node b{display:block;font-family:var(--font-body);color:var(--text);font-size:13px;margin-bottom:4px;}
+  .od-arrow{color:var(--emerald);font-size:16px;}
+
+  /* ---------- flow strip ---------- */
+  .flow-strip{
+    display:flex;align-items:center;justify-content:space-between;gap:8px;
+    background:var(--surface);border:1px solid var(--line);border-radius:18px;
+    padding:26px 30px;flex-wrap:wrap;
+  }
+  .flow-step{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--text-mid);}
+  .flow-step b{color:var(--text);font-weight:700;}
+  .flow-num{
+    width:26px;height:26px;border-radius:50%;border:1px solid var(--line);
+    display:flex;align-items:center;justify-content:center;
+    font-family:var(--font-mono);font-size:11px;color:var(--text-dim);
+  }
+  .flow-arrow{color:var(--text-dim);}
+  @media (max-width:760px){ .flow-strip{flex-direction:column;align-items:flex-start;} .flow-arrow{display:none;} }
+
+  /* ---------- founder note ---------- */
+  .founder{
+    background:var(--surface);border:1px solid var(--line);
+    border-radius:22px;padding:52px;position:relative;overflow:hidden;
+  }
+  .founder::before{
+    content:'';position:absolute;top:-40%;right:-10%;width:400px;height:400px;
+    background:radial-gradient(circle,rgba(16,185,129,0.1),transparent 70%);
+  }
+  .founder-grid{display:grid;grid-template-columns:0.6fr 1fr;gap:44px;align-items:center;position:relative;z-index:1;}
+  @media (max-width:800px){ .founder-grid{grid-template-columns:1fr;} }
+  .founder-quote{font-family:var(--font-display);font-size:24px;line-height:1.35;letter-spacing:-0.01em;}
+  .founder-quote .hl{color:var(--emerald);}
+  .founder-meta{font-family:var(--font-mono);font-size:12.5px;color:var(--text-dim);margin-top:20px;}
+  .terminal{
+    background:#000;border:1px solid var(--line);border-radius:12px;overflow:hidden;
+    font-family:var(--font-mono);font-size:12.5px;
+  }
+  .terminal-bar{
+    background:var(--surface-3);padding:9px 14px;display:flex;gap:6px;
+  }
+  .terminal-bar span{width:9px;height:9px;border-radius:50%;background:var(--line);}
+  .terminal-body{padding:18px;color:#8fd6b8;line-height:1.8;}
+  .terminal-body .dim{color:var(--text-dim);}
+  .terminal-body .prompt{color:var(--emerald);}
+  .cursor-blink{display:inline-block;width:7px;height:14px;background:var(--emerald);margin-left:2px;animation:blink 1s step-start infinite;vertical-align:middle;}
+  @keyframes blink{50%{opacity:0;}}
+
+  /* ---------- final cta ---------- */
+  .final-cta{
+    text-align:center;padding:110px 0 130px;
+  }
+  .final-cta h2{font-size:clamp(30px,4.5vw,48px);max-width:680px;margin:0 auto 20px;}
+  .final-cta p{color:var(--text-mid);max-width:480px;margin:0 auto 36px;font-size:16px;}
+  .final-actions{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;}
+
+  footer{
+    border-top:1px solid var(--line);padding:44px 0;
+  }
+  .footer-row{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:20px;}
+  .footer-links{display:flex;gap:26px;font-size:13.5px;color:var(--text-dim);flex-wrap:wrap;}
+  .footer-links a:hover{color:var(--text-mid);}
+  .footer-tag{font-family:var(--font-mono);font-size:12px;color:var(--text-dim);}
+
+  @media (prefers-reduced-motion:reduce){
+    *{animation-duration:0.001ms !important;animation-iteration-count:1 !important;}
+    html{scroll-behavior:auto;}
+  }
+</style>
+</head>
+<body>
+<div class="grain"></div>
+
+<header>
+  <nav class="wrap">
+    <div class="logo"><span class="dot"></span>VibeSchool</div>
+    <div class="nav-links">
+      <a href="#philosophy">Philosophy</a>
+      <a href="#roles">For your school</a>
+      <a href="#pulse">Inside VibeSchool</a>
+      <a href="#founder">Built how</a>
+    </div>
+    <div class="nav-cta">
+      <a href="#" class="btn btn-ghost">Sign in</a>
+      <a href="#final" class="btn btn-primary">Get VibeSchool</a>
+    </div>
+  </nav>
+</header>
+
+<main>
+  <!-- ============ HERO ============ -->
+  <section class="hero">
+    <div class="glow-orb glow-1"></div>
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow">● Built in Africa, for CBC schools</span>
+        <h1 class="hero-title">School software stopped feeling like <em>school software</em>.</h1>
+        <p class="hero-sub">VibeSchool is a living knowledge ecosystem for teachers, admins and parents — CBC-native, offline-first, and built around how Kenyan classrooms actually run. No rigid workflows. No dead ends.</p>
+        <div class="hero-actions">
+          <a href="#final" class="btn btn-primary">Get VibeSchool free →</a>
+          <a href="#pulse" class="btn btn-outline">See how it works</a>
+        </div>
+        <div class="hero-meta">
+          <span><b>3</b> roles — teacher, admin, parent</span>
+          <span><b>CBC</b>-mapped, strand by strand</span>
+          <span><b>Offline-first</b> by design</span>
+        </div>
+      </div>
+
+      <div class="phone-stage">
+        <div class="phone">
+          <div class="phone-notch"></div>
+          <div class="phone-screen">
+            <div class="ps-top">
+              <div>
+                <div class="ps-greet">Good morning</div>
+                <div class="ps-name">Mr. Njima 👋</div>
+              </div>
+              <div class="ps-avatar"></div>
+            </div>
+
+            <div class="ps-card">
+              <div class="label">Pulse · Today</div>
+              <div class="title">Linear Equations</div>
+              <div class="sub">10:30 AM · Grade 8A · Mathematics</div>
+              <svg class="waveform" viewBox="0 0 260 38" preserveAspectRatio="none">
+                <path class="wf-anim" d="M0 19 L28 19 L38 5 L48 33 L58 12 L68 26 L78 19 L108 19 L118 4 L128 34 L138 19 L260 19"/>
+              </svg>
+              <span class="ps-btn">Continue lesson</span>
+            </div>
+
+            <div class="ps-card">
+              <div class="label">CBC strand coverage</div>
+              <div class="strand-bars">
+                <div class="strand-row"><span>Numbers</span><div class="strand-track"><div class="strand-fill" style="width:82%"></div></div></div>
+                <div class="strand-row"><span>Measurement</span><div class="strand-track"><div class="strand-fill" style="width:61%"></div></div></div>
+                <div class="strand-row"><span>Geometry</span><div class="strand-track"><div class="strand-fill" style="width:44%"></div></div></div>
+              </div>
+            </div>
+
+            <div class="ps-tray">
+              <div class="ps-tray-item active"><div class="ps-tray-icon">◆</div>Today</div>
+              <div class="ps-tray-item"><div class="ps-tray-icon">✎</div>Teach</div>
+              <div class="ps-tray-item"><div class="ps-tray-icon">▤</div>Classes</div>
+              <div class="ps-tray-item"><div class="ps-tray-icon">✓</div>Assess</div>
+              <div class="ps-tray-item"><div class="ps-tray-icon">●</div>Me</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PHILOSOPHY ============ -->
+  <section id="philosophy">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">The thesis</span>
+        <h2>Rigid tools manage schools. VibeSchool grows them.</h2>
+        <p class="section-desc">We didn't rebrand a product — we changed what it was for. MwalimuSmart was built to keep schools compliant. VibeSchool is built to give teachers room to actually teach.</p>
+      </div>
+
+      <div class="compare">
+        <div class="compare-col">
+          <span class="compare-tag">Before — MwalimuSmart</span>
+          <h3>A rigid school tool</h3>
+          <ul>
+            <li><span class="ico">–</span>One correct path through every screen</li>
+            <li><span class="ico">–</span>Compliance-first record keeping</li>
+            <li><span class="ico">–</span>Reports built for inspectors, not teachers</li>
+            <li><span class="ico">–</span>Built assuming a desktop and steady internet</li>
+          </ul>
+        </div>
+        <div class="compare-col win">
+          <span class="compare-tag">Now — VibeSchool</span>
+          <h3>A living knowledge ecosystem</h3>
+          <ul>
+            <li><span class="ico">✓</span>Freedom to teach the lesson your class needs today</li>
+            <li><span class="ico">✓</span>Insight-first — the app tells you what needs attention</li>
+            <li><span class="ico">✓</span>Built for the person doing the work, not the audit</li>
+            <li><span class="ico">✓</span>Offline-first — works on a phone, in a low-signal classroom</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FLOW ============ -->
+  <section style="padding-top:0;">
+    <div class="wrap">
+      <div class="flow-strip">
+        <div class="flow-step"><div class="flow-num">1</div><b>Plan</b></div>
+        <span class="flow-arrow">→</span>
+        <div class="flow-step"><div class="flow-num">2</div><b>Teach</b></div>
+        <span class="flow-arrow">→</span>
+        <div class="flow-step"><div class="flow-num">3</div><b>Assess</b></div>
+        <span class="flow-arrow">→</span>
+        <div class="flow-step"><div class="flow-num">4</div><b>Improve</b></div>
+        <span class="flow-arrow">→</span>
+        <div class="flow-step" style="color:var(--emerald);"><div class="flow-num" style="border-color:var(--emerald);color:var(--emerald);">↻</div><b>Repeat, sharper</b></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ ROLES ============ -->
+  <section id="roles">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">Exactly three roles</span>
+        <h2>Built for who actually runs a school day.</h2>
+        <p class="section-desc">Not five permission tiers nobody uses. VibeSchool is scoped to the three people who touch a classroom every day.</p>
+      </div>
+
+      <div class="roles-grid">
+        <div class="role-card">
+          <div class="role-icon">✎</div>
+          <h3>Teacher</h3>
+          <p>Your day, in one flow — not a menu to search through.</p>
+          <ul class="role-list">
+            <li>Today card with next lesson and live progress</li>
+            <li>Scheme of work → lesson plan → notes, connected</li>
+            <li>Homework that tracks marks, not just submissions</li>
+            <li>VibeTwin — an assistant that learns your class</li>
+          </ul>
+        </div>
+        <div class="role-card">
+          <div class="role-icon">▦</div>
+          <h3>Admin</h3>
+          <p>See the whole school's CBC progress without chasing reports.</p>
+          <ul class="role-list">
+            <li>School-wide CBC assessment heatmap</li>
+            <li>Attendance and coverage in one view</li>
+            <li>No inspection-first paperwork — insight-first dashboards</li>
+            <li>Every user welcome, school link optional not required</li>
+          </ul>
+        </div>
+        <div class="role-card">
+          <div class="role-icon">♥</div>
+          <h3>Parent</h3>
+          <p>Know how your child is doing — without needing a login lecture.</p>
+          <ul class="role-list">
+            <li>Plain-language progress, not raw scores</li>
+            <li>Direct line to the teacher's notes</li>
+            <li>Simple, three-tab experience — nothing to learn</li>
+            <li>Works on the phone you already have</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FEATURES: PULSE / TWIN / OFFLINE ============ -->
+  <section id="pulse">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">Inside VibeSchool</span>
+        <h2>The features that make it feel alive.</h2>
+        <p class="section-desc">Not a features list — the actual architecture running underneath.</p>
+      </div>
+
+      <div class="feature-row">
+        <div>
+          <span class="feature-tag">Pulse</span>
+          <h3>A heartbeat for every classroom.</h3>
+          <p>Pulse reads what's actually happening in a class — lessons taught, homework pending, engagement dipping — and surfaces it before it becomes a problem, not after.</p>
+          <div class="feature-links">
+            <span class="chip">Real-time signal</span>
+            <span class="chip">No manual refresh</span>
+            <span class="chip">Teacher-facing</span>
+          </div>
+        </div>
+        <div class="feature-visual">
+          <div class="visual-card">
+            <svg class="waveform" viewBox="0 0 260 60" preserveAspectRatio="none" style="height:60px;">
+              <path class="wf-anim" d="M0 30 L30 30 L42 8 L54 52 L66 20 L78 40 L90 30 L130 30 L142 6 L154 54 L166 30 L200 30 L212 14 L224 46 L236 30 L260 30"/>
+            </svg>
+            <div style="display:flex;justify-content:space-between;margin-top:16px;font-family:var(--font-mono);font-size:11px;color:var(--text-dim);">
+              <span>Class 8A · Mathematics</span>
+              <span style="color:var(--emerald);">● live</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="feature-row reverse">
+        <div>
+          <span class="feature-tag">Mastery, mapped to CBC</span>
+          <h3>Strand-level progress, not vague grades.</h3>
+          <p>Every outcome is tied to a real CBC strand. Teachers see exactly where a class has mastered a concept — and where it hasn't — instead of guessing from an average.</p>
+          <div class="feature-links">
+            <span class="chip">Strand-mapped outcomes</span>
+            <span class="chip">Class + individual view</span>
+          </div>
+        </div>
+        <div class="feature-visual">
+          <div class="visual-card">
+            <div class="mastery-ring">
+              <svg width="150" height="150" viewBox="0 0 150 150">
+                <circle class="bg" cx="75" cy="75" r="60" stroke-width="10" fill="none"/>
+                <circle class="fg" cx="75" cy="75" r="60" stroke-width="10" fill="none"/>
+              </svg>
+              <div class="mastery-num"><b>61%</b><span>Mastery</span></div>
+            </div>
+            <div class="strand-bars">
+              <div class="strand-row"><span>Fractions</span><div class="strand-track"><div class="strand-fill" style="width:70%"></div></div></div>
+              <div class="strand-row"><span>Algebra</span><div class="strand-track"><div class="strand-fill" style="width:55%"></div></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="feature-row">
+        <div>
+          <span class="feature-tag">VibeTwin</span>
+          <h3>An assistant that becomes yours.</h3>
+          <p>VibeTwin isn't a generic chatbot bolted onto the app. It learns your classes, drafts parent updates in your voice, and flags timetable conflicts before they happen.</p>
+          <div class="feature-links">
+            <span class="chip">Exam readiness</span>
+            <span class="chip">Parent communication drafts</span>
+            <span class="chip">Timetable conflict detection</span>
+          </div>
+        </div>
+        <div class="feature-visual">
+          <div class="visual-card">
+            <div class="chat-mock">
+              <div class="chat-bubble user">Draft an update for Amina's parent about this week</div>
+              <div class="chat-bubble ai">Amina's grasp of fractions improved this week — she solved 8/10 unaided in class. Suggest 10 minutes of practice on mixed numbers at home.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="feature-row reverse">
+        <div>
+          <span class="feature-tag">Offline-first</span>
+          <h3>Built for real Kenyan connectivity.</h3>
+          <p>Attendance, homework, and lesson notes queue locally and sync the moment signal returns. A dropped connection never means lost work.</p>
+          <div class="feature-links">
+            <span class="chip">Local-first queue</span>
+            <span class="chip">Auto-sync on reconnect</span>
+          </div>
+        </div>
+        <div class="feature-visual">
+          <div class="visual-card">
+            <div class="offline-diagram">
+              <div class="od-node"><b>No signal</b>Data saved on device</div>
+              <div class="od-arrow">→</div>
+              <div class="od-node"><b>Signal returns</b>Auto-sync begins</div>
+              <div class="od-arrow">→</div>
+              <div class="od-node"><b>Synced</b>Nothing lost</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FOUNDER ============ -->
+  <section id="founder">
+    <div class="wrap">
+      <div class="founder">
+        <div class="founder-grid">
+          <div>
+            <p class="founder-quote">Built entirely on a phone. <span class="hl">No laptop, no office</span> — just a founder, Termux, and a belief that African teachers deserve better tools.</p>
+            <div class="founder-meta">— Dnjima, founder, VibeSchool</div>
+          </div>
+          <div class="terminal">
+            <div class="terminal-bar"><span></span><span></span><span></span></div>
+            <div class="terminal-body">
+              <div><span class="dim">~/vibeschool $</span> ./vibe-push.sh</div>
+              <div class="dim">✓ Build Guard v2 — checks passed</div>
+              <div class="dim">✓ tsc --noEmit — clean</div>
+              <div class="dim">✓ no duplicate routes</div>
+              <div><span class="prompt">→ pushed to eduworldkenya-sys/vibeschool</span><span class="cursor-blink"></span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FINAL CTA ============ -->
+  <section class="final-cta" id="final">
+    <div class="wrap">
+      <span class="kicker">Start today</span>
+      <h2>Give your school room to breathe.</h2>
+      <p>Free for teachers to start. No card, no compliance form — just sign in and plan your next lesson.</p>
+      <div class="final-actions">
+        <a href="#" class="btn btn-primary">Get VibeSchool free →</a>
+        <a href="#" class="btn btn-outline">Talk to us</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap footer-row">
+    <div class="logo" style="font-size:16px;"><span class="dot"></span>VibeSchool</div>
+    <div class="footer-links">
+      <a href="#philosophy">Philosophy</a>
+      <a href="#roles">Roles</a>
+      <a href="#pulse">Product</a>
+      <a href="#founder">Story</a>
+    </div>
+    <span class="footer-tag">© 2026 VibeSchool · Built in Africa, for Africa</span>
+  </div>
+</footer>
+
+</body>
+</html>
